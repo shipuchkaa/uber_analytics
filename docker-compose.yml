@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse_server
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./data:/var/lib/clickhouse/user_files
+      - ./initdb:/docker-entrypoint-initdb.d
+    environment:
+      CLICKHOUSE_DB: uber
+      CLICKHOUSE_USER: myuser
+      CLICKHOUSE_PASSWORD: mypass
+
+volumes:
+  clickhouse_data:
